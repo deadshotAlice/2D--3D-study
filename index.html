@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b13" />
+    <meta name="description" content="一个学习 2D 网页到 3D 沉浸式展览效果的 Three.js 项目。" />
+    <title>EXPO LAB — 2D to 3D</title>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Expo Lab 首页">
+          <span class="brand-mark">E</span>
+          <span>EXPO<span class="brand-light">LAB</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="edition-label">INTERACTIVE WEB STUDY / 2026</span>
+          <button class="topbar-button" id="top-enter" type="button">进入 3D 展厅 <span>↗</span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero-2d" id="hero-2d">
+          <div class="hero-glow hero-glow-a"></div>
+          <div class="hero-glow hero-glow-b"></div>
+          <div class="hero-content">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> A CREATIVE FRONTEND EXPERIMENT</div>
+            <h1>从平面网页，<br /><em>走进</em> 三维空间。</h1>
+            <p class="hero-description">
+              一个关于沉浸式网页体验的交互实验。先从熟悉的 2D 页面开始，
+              再进入由 Three.js 驱动的 3D 展览空间。
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" id="enter-expo" type="button">
+                进入 3D 展厅 <span class="button-arrow">↗</span>
+              </button>
+              <span class="hero-note">建议使用桌面端 · 鼠标滚轮探索</span>
+            </div>
+            <div class="hero-meta">
+              <div><strong>01</strong><span>HTML / CSS</span></div>
+              <div><strong>02</strong><span>THREE.JS</span></div>
+              <div><strong>03</strong><span>WEBGL</span></div>
+            </div>
+          </div>
+
+          <div class="preview-stage" aria-label="二维卡片预览">
+            <div class="preview-orbit orbit-one"></div>
+            <div class="preview-orbit orbit-two"></div>
+            <div class="preview-card preview-card-main">
+              <div class="preview-card-top"><span>EXPO / 001</span><span class="mini-dot"></span></div>
+              <div class="preview-art art-purple"><span>↗</span></div>
+              <div class="preview-card-bottom"><strong>Spatial Commerce</strong><span>01 / 04</span></div>
+            </div>
+            <div class="preview-card preview-card-small">
+              <div class="preview-card-top"><span>OBJECT / 02</span><span>✳</span></div>
+              <div class="preview-art art-orange"><span>◎</span></div>
+              <div class="preview-card-bottom"><strong>New Dimensions</strong><span>02 / 04</span></div>
+            </div>
+            <div class="preview-caption">A NEW WAY TO EXPERIENCE THE WEB</div>
+          </div>
+
+          <div class="scroll-cue"><span></span> SCROLL TO EXPLORE</div>
+        </section>
+
+        <section class="intro-strip">
+          <span class="strip-index">01 — THE IDEA</span>
+          <p>网页不一定只能是一张平面。<br /><strong>让内容成为空间的一部分。</strong></p>
+          <span class="strip-side">MOVE FROM 2D<br />TO 3D</span>
+        </section>
+      </main>
+
+      
+      <section class="expo-root" id="expo-root" aria-hidden="true">
+        <canvas id="webgl-canvas" aria-label="可交互的 3D 展览场景"></canvas>
+        <div class="expo-vignette"></div>
+        <div class="expo-topline">
+          <div class="expo-brand"><span class="brand-mark">E</span> EXPO LAB <span class="expo-separator">/</span> IMMERSIVE MODE</div>
+          <button class="exit-button" id="exit-expo" type="button">返回 2D <span>↗</span></button>
+        </div>
+        <div class="expo-heading">
+          <span class="expo-kicker">THE EXHIBITION / 2026</span>
+          <h2>Ideas in<br /><em>motion.</em></h2>
+        </div>
+        <div class="expo-hint" id="expo-hint">
+          <span class="hint-mouse"><i></i></span>
+          <span>滚动穿梭展厅<br /><small>HOVER TO INTERACT · CLICK TO EXPLORE</small></span>
+        </div>
+        <div class="expo-progress">
+          <div class="progress-track"><span id="progress-bar"></span></div>
+          <span id="progress-label">01 / 05</span>
+        </div>
+        <aside class="detail-panel" id="detail-panel" aria-hidden="true">
+          <button class="detail-close" id="close-detail" type="button" aria-label="关闭详情">×</button>
+          <span class="detail-kicker" id="detail-kicker">EXHIBIT / 01</span>
+          <h3 id="detail-title">Spatial Commerce</h3>
+          <p id="detail-description">A new dimension for digital experiences.</p>
+          <div class="detail-footer"><span>EXPO LAB</span><span>↗</span></div>
+        </aside>
+        <div class="expo-bottomline">
+          <span>THREE.JS / WEBGL STUDY</span>
+          <span>USE YOUR MOUSE TO EXPLORE</span>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
