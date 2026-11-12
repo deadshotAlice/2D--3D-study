@@ -109,21 +109,50 @@ button { cursor: pointer; }
 .intro-strip p { margin: 0; font-size: clamp(20px, 2.6vw, 34px); line-height: 1.55; letter-spacing: -.04em; }
 .intro-strip strong { color: #6752b9; }
 
-
 .expo-root {
   position: fixed; inset: 0; z-index: 20; overflow: hidden; background: #090b13;
   opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .75s ease, visibility .75s;
 }
 .expo-root.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
-#webgl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; outline: none; }
+#webgl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; outline: none; transition: opacity .62s ease; }
+.expo-root.is-2d #webgl-canvas { opacity: 0; pointer-events: none; }
 .expo-vignette { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6,7,13,.8), transparent 25%, transparent 72%, rgba(6,7,13,.75)); }
-.expo-topline { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 76px; padding: 0 5.2vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.1); }
+.expo-topline { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: 76px; padding: 0 5.2vw; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.1); }
+.expo-top-actions { display: flex; align-items: center; gap: 10px; }
+.mode-toggle { display: inline-flex; align-items: center; gap: 9px; color: #f5f4fa; background: rgba(153,133,255,.16); border: 1px solid rgba(178,162,255,.55); border-radius: 999px; padding: 10px 16px; font-size: 11px; backdrop-filter: blur(12px); transition: background .25s ease, border-color .25s ease, transform .25s ease; }
+.mode-toggle:hover { background: rgba(169,147,255,.3); border-color: rgba(210,200,255,.85); transform: translateY(-1px); }
+.mode-toggle-icon { color: #c6b8ff; font-size: 17px; line-height: 10px; }
 .expo-brand { display: flex; align-items: center; gap: 10px; color: #f4f2ff; font-size: 10px; }
 .expo-brand .brand-mark { width: 25px; height: 25px; font-family: "Manrope", sans-serif; }
+.expo-brand-name { font-weight: 700; }
+.expo-brand-mode { color: #a4a1b5; }
 .expo-separator { color: #65677a; margin: 0 4px; }
 .exit-button { color: #f5f4fa; background: rgba(12,13,24,.48); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 10px 17px; font-size: 11px; backdrop-filter: blur(10px); }
 .exit-button span { margin-left: 12px; color: #b7a6ff; }
 .exit-button:hover { background: #fff; color: #111; }
+.expo-2d-view {
+  position: absolute; z-index: 1; inset: 76px 0 0; overflow-y: auto; padding: 54px 7.5vw 70px;
+  background: radial-gradient(ellipse at 82% 5%, rgba(117,91,220,.17), transparent 35%), #0c0e18;
+  opacity: 0; visibility: hidden; transform: translateY(14px);
+  transition: opacity .55s ease, transform .55s ease, visibility .55s;
+}
+.expo-root.is-2d .expo-2d-view { opacity: 1; visibility: visible; transform: translateY(0); }
+.expo-root.is-2d .expo-vignette { opacity: 0; }
+.expo-root.is-2d .expo-heading, .expo-root.is-2d .expo-hint, .expo-root.is-2d .expo-progress, .expo-root.is-2d .expo-bottomline { opacity: 0; visibility: hidden; }
+.gallery-intro { max-width: 640px; margin: 0 auto 34px; text-align: center; }
+.gallery-kicker { color: #a99aff; font: 9px "DM Mono", monospace; letter-spacing: .18em; }
+.gallery-intro h2 { margin: 13px 0 10px; font-size: clamp(38px, 5vw, 62px); line-height: 1; letter-spacing: -.07em; }
+.gallery-intro h2 em { color: #a993ff; font-style: normal; }
+.gallery-intro p { max-width: 520px; margin: 0 auto; color: #9294a8; font-size: 12px; line-height: 1.9; }
+.gallery-grid { width: min(1120px, 100%); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gallery-card { position: relative; min-height: 245px; padding: 17px; overflow: hidden; text-align: left; color: #f7f5ff; background: linear-gradient(145deg, rgba(34,36,57,.96), rgba(15,17,29,.98)); border: 1px solid rgba(255,255,255,.13); border-radius: 8px; display: flex; flex-direction: column; align-items: flex-start; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.gallery-card::before { content: ""; position: absolute; width: 190px; height: 190px; right: -55px; top: -75px; border-radius: 50%; background: var(--card-accent); opacity: .18; filter: blur(45px); pointer-events: none; }
+.gallery-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--card-accent) 65%, white 10%); box-shadow: 0 18px 50px rgba(0,0,0,.28); }
+.gallery-card-meta { position: relative; z-index: 1; color: #a4a3b8; font: 8px "DM Mono", monospace; letter-spacing: .1em; }
+.gallery-card-art { position: relative; z-index: 1; width: 100%; height: 82px; margin: 15px 0 13px; display: grid; place-items: center; border-radius: 5px; color: var(--card-accent); background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--card-accent) 23%, transparent), rgba(255,255,255,.015) 65%); border: 1px solid color-mix(in srgb, var(--card-accent) 25%, transparent); font-size: 50px; font-weight: 300; }
+.gallery-card-title { position: relative; z-index: 1; font-size: 20px; letter-spacing: -.04em; }
+.gallery-card-subtitle { position: relative; z-index: 1; margin-top: 4px; color: #999bad; font-size: 10px; }
+.gallery-card-footer { position: relative; z-index: 1; width: 100%; margin-top: auto; padding-top: 14px; display: flex; justify-content: space-between; color: #85869a; border-top: 1px solid rgba(255,255,255,.1); font: 8px "DM Mono", monospace; letter-spacing: .12em; }
 .expo-heading { position: absolute; z-index: 2; top: 15%; left: 7.5%; pointer-events: none; text-shadow: 0 5px 35px rgba(0,0,0,.55); }
 .expo-kicker { color: #a8a0d7; font-size: 9px; }
 .expo-heading h2 { margin: 15px 0 0; font-size: clamp(40px, 5.3vw, 74px); line-height: .98; letter-spacing: -.075em; }
@@ -132,7 +161,6 @@ button { cursor: pointer; }
 .expo-hint small { color: #797b91; font-size: 8px; }
 .hint-mouse { width: 22px; height: 31px; border: 1px solid rgba(255,255,255,.55); border-radius: 12px; display: flex; justify-content: center; padding-top: 6px; }
 .hint-mouse i { width: 2px; height: 6px; background: #b7a6ff; border-radius: 2px; animation: mouseMove 1.5s infinite; }
-
 @keyframes mouseMove { 0%,100% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(7px); opacity: .15; } }
 .expo-progress { position: absolute; z-index: 2; right: 5.2vw; bottom: 77px; display: flex; align-items: center; gap: 14px; color: #c8c5d8; font-size: 9px; }
 .progress-track { width: 115px; height: 2px; background: rgba(255,255,255,.2); }
@@ -151,7 +179,6 @@ button { cursor: pointer; }
 .detail-footer { display: flex; justify-content: space-between; margin-top: 28px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.12); color: #77798e; font-size: 8px; }
 .expo-bottomline { position: absolute; z-index: 2; bottom: 24px; left: 5.2vw; right: 5.2vw; display: flex; justify-content: space-between; color: #5f6276; font-size: 8px; pointer-events: none; }
 
-
 @media (max-width: 900px) {
   .hero-2d { grid-template-columns: 1fr; min-height: 1000px; height: auto; padding-top: 140px; }
   .preview-stage { height: 390px; margin-top: 20px; transform: scale(.9); transform-origin: top left; }
@@ -160,6 +187,8 @@ button { cursor: pointer; }
   .strip-side { display: none; }
   .expo-heading { top: 16%; left: 7%; }
   .expo-heading h2 { font-size: 46px; }
+  .expo-2d-view { padding: 42px 5vw 60px; }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .detail-panel { top: auto; bottom: 115px; right: 5vw; transform: translateY(15px); }
   .detail-panel.is-open { transform: translateY(0); }
 }
@@ -176,9 +205,21 @@ button { cursor: pointer; }
   .intro-strip { padding: 35px 25px; align-items: flex-start; flex-direction: column; gap: 15px; }
   .intro-strip p { font-size: 22px; }
   .expo-topline { height: 65px; padding: 0 20px; }
-  .expo-brand { font-size: 8px; }
+  .expo-top-actions { gap: 6px; }
+  .mode-toggle { padding: 9px 10px; gap: 6px; font-size: 9px; }
+  .mode-toggle-icon { font-size: 14px; }
+  .expo-brand { font-size: 8px; gap: 7px; }
+  .expo-brand-mode, .expo-separator { display: none; }
   .expo-brand .brand-mark { width: 22px; height: 22px; }
-  .exit-button { padding: 9px 12px; font-size: 10px; }
+  .exit-button { padding: 9px 10px; font-size: 9px; }
+  .exit-button span { margin-left: 5px; }
+  .expo-2d-view { inset: 65px 0 0; padding: 34px 20px 50px; }
+  .gallery-intro { margin-bottom: 24px; }
+  .gallery-intro h2 { font-size: 38px; }
+  .gallery-intro p { font-size: 11px; }
+  .gallery-grid { grid-template-columns: 1fr; gap: 11px; }
+  .gallery-card { min-height: 210px; }
+  .gallery-card-art { height: 65px; margin: 10px 0; }
   .expo-heading { top: 13%; left: 22px; }
   .expo-heading h2 { font-size: 42px; }
   .expo-hint { left: 22px; bottom: 55px; font-size: 10px; }

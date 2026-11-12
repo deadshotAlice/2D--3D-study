@@ -70,15 +70,27 @@
         </section>
       </main>
 
-
-      
       <section class="expo-root" id="expo-root" aria-hidden="true">
         <canvas id="webgl-canvas" aria-label="可交互的 3D 展览场景"></canvas>
         <div class="expo-vignette"></div>
         <div class="expo-topline">
-          <div class="expo-brand"><span class="brand-mark">E</span> EXPO LAB <span class="expo-separator">/</span> IMMERSIVE MODE</div>
-          <button class="exit-button" id="exit-expo" type="button">返回 2D <span>↗</span></button>
+          <div class="expo-brand"><span class="brand-mark">E</span><span class="expo-brand-name">EXPO LAB</span><span class="expo-separator">/</span><span class="expo-brand-mode">IMMERSIVE MODE</span></div>
+          <div class="expo-top-actions">
+            <button class="mode-toggle" id="mode-toggle" type="button" aria-label="切换到二维视图" aria-pressed="false">
+              <span class="mode-toggle-icon" aria-hidden="true">◇</span>
+              <span id="mode-toggle-label">切换到 2D</span>
+            </button>
+            <button class="exit-button" id="exit-expo" type="button">返回首页 <span>↗</span></button>
+          </div>
         </div>
+        <section class="expo-2d-view" id="expo-2d-view" aria-hidden="true">
+          <div class="gallery-intro">
+            <span class="gallery-kicker">THE EXHIBITION / FLAT VIEW</span>
+            <h2>Explore in <em>2D.</em></h2>
+            <p>平面视图：快速浏览所有展区。点击卡片可以查看详情，再切回 3D 继续沉浸式探索。</p>
+          </div>
+          <div class="gallery-grid" id="gallery-grid" aria-label="展区卡片列表"></div>
+        </section>
         <div class="expo-heading">
           <span class="expo-kicker">THE EXHIBITION / 2026</span>
           <h2>Ideas in<br /><em>motion.</em></h2>

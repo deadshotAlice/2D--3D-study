@@ -299,6 +299,7 @@ export function createExpoScene(canvas, callbacks = {}) {
   const pointer = new THREE.Vector2(2, 2);
   let hoveredCard = null;
   let active = false;
+  let mode = "3d";
   let disposed = false;
   let targetScroll = 0;
   let currentScroll = 0;
@@ -405,9 +406,11 @@ export function createExpoScene(canvas, callbacks = {}) {
   window.addEventListener("resize", onResize);
 
   function enter() {
+    mode = "3d";
     active = true;
     targetScroll = 0;
     currentScroll = 0;
+    gsap.killTweensOf(cameraState);
     gsap.to(cameraState, {
       y: 8.5,
       z: 13.5,
@@ -417,10 +420,43 @@ export function createExpoScene(canvas, callbacks = {}) {
     });
   }
 
+  // 2D / 3D 视图切换不重置滚动值，因此返回 3D 时会回到离开时的位置。
+  function setMode(nextMode) {
+    if (nextMode !== "2d" && nextMode !== "3d") return;
+    mode = nextMode;
+    gsap.killTweensOf(cameraState);
+
+    if (mode === "2d") {
+      active = false;
+      // 停止惯性滚动，确保切回 3D 时回到切换瞬间的位置。
+      targetScroll = currentScroll;
+      setHovered(null);
+      gsap.to(cameraState, {
+        y: 22,
+        z: 17,
+        targetZ: -7,
+        duration: 0.72,
+        ease: "power2.inOut"
+      });
+      return;
+    }
+
+    active = true;
+    gsap.to(cameraState, {
+      y: 8.5,
+      z: 13.5,
+      targetZ: -7,
+      duration: 0.9,
+      ease: "power3.inOut"
+    });
+  }
+
   function exit() {
     active = false;
+    mode = "3d";
     setHovered(null);
     targetScroll = 0;
+    gsap.killTweensOf(cameraState);
     gsap.to(cameraState, {
       y: 18,
       z: 17,
@@ -428,12 +464,13 @@ export function createExpoScene(canvas, callbacks = {}) {
       duration: 1.15,
       ease: "power3.inOut"
     });
-    gsap.to({ value: currentScroll }, {
+    const scrollState = { value: currentScroll };
+    gsap.to(scrollState, {
       value: 0,
       duration: 0.7,
       ease: "power2.out",
       onUpdate() {
-        currentScroll = this.targets()[0].value;
+        currentScroll = scrollState.value;
       }
     });
   }
@@ -458,6 +495,7 @@ export function createExpoScene(canvas, callbacks = {}) {
   return {
     enter,
     exit,
+    setMode,
     setActive(value) {
       active = value;
     },
