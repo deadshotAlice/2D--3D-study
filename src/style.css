@@ -109,6 +109,7 @@ button { cursor: pointer; }
 .intro-strip p { margin: 0; font-size: clamp(20px, 2.6vw, 34px); line-height: 1.55; letter-spacing: -.04em; }
 .intro-strip strong { color: #6752b9; }
 
+
 .expo-root {
   position: fixed; inset: 0; z-index: 20; overflow: hidden; background: #090b13;
   opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .75s ease, visibility .75s;
@@ -162,6 +163,7 @@ button { cursor: pointer; }
 .hint-mouse { width: 22px; height: 31px; border: 1px solid rgba(255,255,255,.55); border-radius: 12px; display: flex; justify-content: center; padding-top: 6px; }
 .hint-mouse i { width: 2px; height: 6px; background: #b7a6ff; border-radius: 2px; animation: mouseMove 1.5s infinite; }
 @keyframes mouseMove { 0%,100% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(7px); opacity: .15; } }
+
 .expo-progress { position: absolute; z-index: 2; right: 5.2vw; bottom: 77px; display: flex; align-items: center; gap: 14px; color: #c8c5d8; font-size: 9px; }
 .progress-track { width: 115px; height: 2px; background: rgba(255,255,255,.2); }
 .progress-track span { display: block; width: 0; height: 100%; background: #a993ff; transition: width .12s linear; }
