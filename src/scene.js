@@ -301,7 +301,7 @@ export function createExpoScene(canvas, callbacks = {}) {
   let active = false;
   let mode = "3d";
   let disposed = false;
-  let targetScroll = 0;
+  let targetScroll = 1;
   let currentScroll = 0;
   const maxScroll = 30.5;
 
@@ -368,7 +368,7 @@ export function createExpoScene(canvas, callbacks = {}) {
   function onWheel(event) {
     if (!active) return;
     event.preventDefault();
-    targetScroll = clamp(targetScroll + event.deltaY * 0.018, 0, maxScroll);
+    targetScroll = clamp(targetScroll - event.deltaY * 0.018, 0, maxScroll);
   }
 
   let touchY = null;
@@ -378,7 +378,7 @@ export function createExpoScene(canvas, callbacks = {}) {
   function onTouchMove(event) {
     if (!active || touchY === null || !event.touches.length) return;
     const nextY = event.touches[0].clientY;
-    targetScroll = clamp(targetScroll + (touchY - nextY) * 0.055, 0, maxScroll);
+    targetScroll = clamp(targetScroll - (touchY - nextY) * 0.055, 0, maxScroll);
     touchY = nextY;
   }
   function onTouchEnd() {
@@ -408,7 +408,7 @@ export function createExpoScene(canvas, callbacks = {}) {
   function enter() {
     mode = "3d";
     active = true;
-    targetScroll = 0;
+    targetScroll = 1;
     currentScroll = 0;
     gsap.killTweensOf(cameraState);
     gsap.to(cameraState, {
@@ -455,7 +455,7 @@ export function createExpoScene(canvas, callbacks = {}) {
     active = false;
     mode = "3d";
     setHovered(null);
-    targetScroll = 0;
+    targetScroll = 1;
     gsap.killTweensOf(cameraState);
     gsap.to(cameraState, {
       y: 18,
