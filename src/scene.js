@@ -455,7 +455,7 @@ export function createExpoScene(canvas, callbacks = {}) {
     active = false;
     mode = "3d";
     setHovered(null);
-    targetScroll = 1;
+    targetScroll = 0;
     gsap.killTweensOf(cameraState);
     gsap.to(cameraState, {
       y: 18,
