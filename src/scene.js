@@ -23,6 +23,7 @@ function makeCardTexture(item) {
 
   const bg = ctx.createLinearGradient(0, 0, 900, 1100);
   bg.addColorStop(0, "#171a2a");
+  // bg.addColorStop(1, "#0b0e18");
   bg.addColorStop(1, "#0b0e18");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 900, 1100);
@@ -122,6 +123,8 @@ export function createExpoScene(canvas, callbacks = {}) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#090b13");
   scene.fog = new THREE.FogExp2("#090b13", 0.012);
+  // scene.background = new THREE.Color("#ffffff");
+  // scene.fog = new THREE.FogExp2("#ffffff", 0.012);
 
   const camera = new THREE.PerspectiveCamera(
     48,
